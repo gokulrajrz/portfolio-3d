@@ -1,5 +1,6 @@
 'use client';
 
+import { useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import { CHAPTERS } from '@/config/chapters';
 import { CameraRig } from '@/features/experience-3d/cameras/CameraRig';
@@ -12,6 +13,11 @@ import { useUniverseState } from '@/hooks/useUniverseState';
 
 export function SceneManager() {
   const { activeChapter } = useUniverseState();
+  const { gl } = useThree();
+
+  useEffect(() => {
+    AssetManager.configureRenderer(gl);
+  }, [gl]);
 
   // Progressively prefetch active and next chapter GLB models
   useEffect(() => {

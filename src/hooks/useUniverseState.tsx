@@ -50,6 +50,10 @@ interface UniverseContextValue {
   visitedChapters: ChapterIndex[];
   scrollProgress: number;
   setScrollProgress: (progress: number) => void;
+  zoomScale: number;
+  zoomIn: () => void;
+  zoomOut: () => void;
+  resetZoom: () => void;
 }
 
 const UniverseContext = createContext<UniverseContextValue | null>(null);
@@ -72,8 +76,21 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
   const [selectedTunnelStageId, setSelectedTunnelStageId] = useState<string | null>(null);
   const [activeCaseStudySlug, setActiveCaseStudySlug] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [zoomScale, setZoomScale] = useState(1);
 
   const reducedMotion = manualReducedMotion ?? osReducedMotion;
+
+  const zoomIn = useCallback(() => {
+    setZoomScale((z) => Math.max(0.65, Number((z - 0.12).toFixed(2))));
+  }, []);
+
+  const zoomOut = useCallback(() => {
+    setZoomScale((z) => Math.min(1.45, Number((z + 0.12).toFixed(2))));
+  }, []);
+
+  const resetZoom = useCallback(() => {
+    setZoomScale(1);
+  }, []);
 
   const setActiveChapter = useCallback((index: ChapterIndex) => {
     setActiveChapterState(index);
@@ -132,13 +149,13 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
     const hash = window.location.hash.replace('#', '');
     if (!hash) return;
     const match = CHAPTERS.find((c) => c.anchor === hash || c.id === hash);
-    if (match) {
+    if (!match) return;
+    const frameId = requestAnimationFrame(() => {
       setActiveChapter(match.index);
       const el = document.getElementById(match.anchor);
-      if (el) {
-        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
-      }
-    }
+      el?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frameId);
   }, [setActiveChapter]);
 
   // Escape closes active inspector modals/selections
@@ -195,6 +212,10 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       visitedChapters,
       scrollProgress,
       setScrollProgress,
+      zoomScale,
+      zoomIn,
+      zoomOut,
+      resetZoom,
     }),
     [
       activeChapter,
@@ -223,6 +244,10 @@ export function UniverseProvider({ children }: { children: ReactNode }) {
       activeCaseStudySlug,
       visitedChapters,
       scrollProgress,
+      zoomScale,
+      zoomIn,
+      zoomOut,
+      resetZoom,
     ],
   );
 

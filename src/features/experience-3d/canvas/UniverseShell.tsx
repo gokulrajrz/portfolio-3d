@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { WebGLFallback } from '@/features/experience-3d/canvas/WebGLFallback';
 import { useUniverseState } from '@/hooks/useUniverseState';
 
@@ -10,32 +10,41 @@ const UniverseCanvas = dynamic(
   { ssr: false },
 );
 
-function detectWebGLSupport(): boolean {
-  if (typeof window === 'undefined') return false;
+const emptySubscribe = () => () => {};
+
+let cachedWebGLSupport: boolean | null = null;
+function getClientWebGLSupport(): boolean {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   try {
     const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+    cachedWebGLSupport = Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
   } catch {
-    return false;
+    cachedWebGLSupport = false;
   }
+  return cachedWebGLSupport;
 }
 
 export function UniverseShell() {
-  const { disable3D, webglUnavailable, setWebglUnavailable } = useUniverseState();
-  const [checked, setChecked] = useState(false);
+  const { disable3D, webglUnavailable } = useUniverseState();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const supported = useSyncExternalStore(
+    emptySubscribe,
+    getClientWebGLSupport,
+    () => false,
+  );
 
-  useEffect(() => {
-    const supported = detectWebGLSupport();
-    if (!supported) {
-      setWebglUnavailable(true);
-    }
-    setChecked(true);
-  }, [setWebglUnavailable]);
-
-  if (!checked || disable3D || webglUnavailable) {
+  if (!mounted || disable3D || webglUnavailable || !supported) {
     return (
       <WebGLFallback
-        reason={webglUnavailable ? 'WebGL unavailable — showing static architectural mode.' : undefined}
+        reason={
+          mounted && (!supported || webglUnavailable)
+            ? 'WebGL unavailable — showing static architectural mode.'
+            : undefined
+        }
       />
     );
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { CHAPTERS } from '@/config/chapters';
@@ -11,7 +11,6 @@ import { useViewportTier } from '@/hooks/useViewportTier';
 import { buildCameraSpline, interpolateFov } from '@/lib/three/splines';
 
 export function CameraRig() {
-  const { camera, pointer } = useThree();
   const tier = useViewportTier();
   const {
     activeChapter,
@@ -20,6 +19,7 @@ export function CameraRig() {
     reducedMotion,
     selectedSystemNodeId,
     selectedProductNodeId,
+    zoomScale,
   } = useUniverseState();
 
   const { positionCurve, targetCurve } = useMemo(
@@ -30,8 +30,9 @@ export function CameraRig() {
   const desiredPosition = useRef(new THREE.Vector3());
   const desiredTarget = useRef(new THREE.Vector3());
   const currentTarget = useRef(new THREE.Vector3(0, 0, 0));
+  const offsetVec = useRef(new THREE.Vector3());
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (paused) return;
 
     const fallbackProgress = activeChapter / Math.max(1, CHAPTERS.length - 1);
@@ -40,7 +41,6 @@ export function CameraRig() {
     positionCurve.getPointAt(t, desiredPosition.current);
     targetCurve.getPointAt(t, desiredTarget.current);
 
-    // Focus-lock override when inspecting a Systems Universe node or Product node
     if (activeChapter === 3 && selectedSystemNodeId) {
       const node = SYSTEM_NODES.find((n) => n.id === selectedSystemNodeId);
       if (node) {
@@ -63,22 +63,29 @@ export function CameraRig() {
       }
     }
 
-    // Subtle pointer parallax on desktop when reducedMotion is off
+    if (zoomScale !== 1) {
+      offsetVec.current
+        .subVectors(desiredPosition.current, desiredTarget.current)
+        .multiplyScalar(zoomScale);
+      desiredPosition.current.copy(desiredTarget.current).add(offsetVec.current);
+    }
+
     if (!reducedMotion && tier === 'desktop') {
-      desiredPosition.current.x += pointer.x * 0.45;
-      desiredPosition.current.y += pointer.y * 0.25;
+      desiredPosition.current.x += state.pointer.x * 0.45;
+      desiredPosition.current.y += state.pointer.y * 0.25;
     }
 
     const damping = reducedMotion ? 1 : Math.min(1, delta * 3.8);
-    camera.position.lerp(desiredPosition.current, damping);
+    const cam = state.camera;
+    cam.position.lerp(desiredPosition.current, damping);
     currentTarget.current.lerp(desiredTarget.current, damping);
-    camera.lookAt(currentTarget.current);
+    cam.lookAt(currentTarget.current);
 
-    if (camera instanceof THREE.PerspectiveCamera) {
+    if (cam instanceof THREE.PerspectiveCamera) {
       const targetFov = interpolateFov(CHAPTERS, tier, t);
-      if (Math.abs(camera.fov - targetFov) > 0.05) {
-        camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, damping);
-        camera.updateProjectionMatrix();
+      if (Math.abs(cam.fov - targetFov) > 0.05) {
+        cam.fov = THREE.MathUtils.lerp(cam.fov, targetFov, damping);
+        cam.updateProjectionMatrix();
       }
     }
   });

@@ -155,18 +155,40 @@ def main() -> None:
         )
         return
 
-    if rel_path == "AGENTS.md" and isinstance(tool_args.get("Content"), str):
-        byte_len = len(tool_args["Content"].encode("utf-8"))
-        if byte_len > 24000:
-            print(
-                json.dumps(
-                    {
-                        "decision": "deny",
-                        "reason": f"AGENTS.md exceeds the 24,000-byte per-file rule cap ({byte_len} bytes). Keep it concise and move details to docs/.",
-                    }
+    if rel_path == "AGENTS.md":
+        if isinstance(tool_args.get("Content"), str):
+            byte_len = len(tool_args["Content"].encode("utf-8"))
+            if byte_len > 24000:
+                print(
+                    json.dumps(
+                        {
+                            "decision": "deny",
+                            "reason": f"AGENTS.md exceeds the 24,000-byte per-file rule cap ({byte_len} bytes). Keep it concise and move details to docs/.",
+                        }
+                    )
                 )
-            )
-            return
+                return
+        elif os.path.isfile(target_path):
+            with open(target_path, "r", encoding="utf-8") as fh:
+                current_text = fh.read()
+            simulated = current_text
+            if isinstance(tool_args.get("Target"), str) and isinstance(tool_args.get("Replacement"), str):
+                simulated = simulated.replace(tool_args["Target"], tool_args["Replacement"])
+            if isinstance(tool_args.get("Edits"), list):
+                for item in tool_args["Edits"]:
+                    if isinstance(item, dict) and isinstance(item.get("Target"), str) and isinstance(item.get("Replacement"), str):
+                        simulated = simulated.replace(item["Target"], item["Replacement"])
+            byte_len = len(simulated.encode("utf-8"))
+            if byte_len > 24000:
+                print(
+                    json.dumps(
+                        {
+                            "decision": "deny",
+                            "reason": f"Edit would push AGENTS.md over the 24,000-byte rule cap ({byte_len} bytes).",
+                        }
+                    )
+                )
+                return
 
     print(json.dumps({"decision": "allow"}))
 

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { CHAPTERS } from '@/config/chapters';
 import { useUniverseState } from '@/hooks/useUniverseState';
 
@@ -12,10 +13,13 @@ export function WebGLFallback({ reason }: { reason?: string }) {
       aria-label="Static architectural fallback view"
       className="fixed inset-0 -z-10 flex items-center justify-center overflow-hidden bg-[var(--bg-universe)]"
     >
-      <img
+      <Image
         src={chapter.fallbackImage}
         alt={`${chapter.title} architectural fallback`}
-        className="h-full w-full object-cover opacity-75 transition-opacity duration-500"
+        fill
+        unoptimized
+        priority
+        className="object-cover opacity-75 transition-opacity duration-500"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--bg-universe)]/55 via-transparent to-[var(--bg-universe)]/85" />
       {reason && !disable3D && (

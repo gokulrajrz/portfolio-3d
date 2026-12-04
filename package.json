@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
@@ -34,6 +34,8 @@
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.25.0",
+    "eslint-config-next": "^16.5.0",
     "jsdom": "^28.0.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.0",

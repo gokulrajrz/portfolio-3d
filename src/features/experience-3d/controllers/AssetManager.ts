@@ -1,6 +1,8 @@
 import * as THREE from 'three';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 
 export interface LoadedAssetRecord {
   path: string;
@@ -12,16 +14,31 @@ export interface LoadedAssetRecord {
 class UniverseAssetManager {
   private loader: GLTFLoader | null = null;
   private dracoLoader: DRACOLoader | null = null;
+  private ktx2Loader: KTX2Loader | null = null;
   private cache = new Map<string, Promise<GLTF>>();
   private statusMap = new Map<string, LoadedAssetRecord>();
+
+  public configureRenderer(renderer: THREE.WebGLRenderer): void {
+    this.ensureLoader();
+    this.ktx2Loader?.detectSupport(renderer);
+  }
 
   private ensureLoader(): GLTFLoader {
     if (this.loader) return this.loader;
     const loader = new GLTFLoader();
+
     const draco = new DRACOLoader();
     draco.setDecoderPath('/draco/');
     loader.setDRACOLoader(draco);
+
+    const ktx2 = new KTX2Loader();
+    ktx2.setTranscoderPath('/basis/');
+    loader.setKTX2Loader(ktx2);
+
+    loader.setMeshoptDecoder(MeshoptDecoder);
+
     this.dracoLoader = draco;
+    this.ktx2Loader = ktx2;
     this.loader = loader;
     return loader;
   }
@@ -69,7 +86,9 @@ class UniverseAssetManager {
 
   public dispose(): void {
     this.dracoLoader?.dispose();
+    this.ktx2Loader?.dispose();
     this.dracoLoader = null;
+    this.ktx2Loader = null;
     this.loader = null;
     this.cache.clear();
     this.statusMap.clear();

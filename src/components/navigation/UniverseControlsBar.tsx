@@ -9,6 +9,8 @@ import {
   Play,
   RotateCcw,
   Sparkles,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { CHAPTERS } from '@/config/chapters';
 import { useUniverseState } from '@/hooks/useUniverseState';
@@ -28,6 +30,9 @@ export function UniverseControlsBar() {
     disable3D,
     toggleDisable3D,
     visitedChapters,
+    zoomScale,
+    zoomIn,
+    zoomOut,
   } = useUniverseState();
 
   const current = CHAPTERS[activeChapter];
@@ -103,6 +108,26 @@ export function UniverseControlsBar() {
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Replay</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={zoomIn}
+              disabled={disable3D || zoomScale <= 0.65}
+              aria-label="Zoom in 3D view"
+              className="rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-primary)] disabled:opacity-40 hover:border-[var(--accent-primary)]"
+            >
+              <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={zoomOut}
+              disabled={disable3D || zoomScale >= 1.45}
+              aria-label="Zoom out 3D view"
+              className="rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-primary)] disabled:opacity-40 hover:border-[var(--accent-primary)]"
+            >
+              <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
             <button

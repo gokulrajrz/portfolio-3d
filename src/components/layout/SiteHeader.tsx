@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Monitor, Moon, Sun, FileDown } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { PROFILE } from '@/content/profile';
 
 const NAV_LINKS = [
@@ -15,14 +15,16 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
+const emptySubscribe = () => () => {};
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const cycleTheme = () => {
     if (!mounted) return;
