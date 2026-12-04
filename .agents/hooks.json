@@ -1,0 +1,48 @@
+{
+  "engineering-universe-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ./hooks/session_start.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "engineering-universe-file-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 ./hooks/pre_file_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "engineering-universe-mcp-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 ./hooks/pre_mcp_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "engineering-universe-consistency-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/usr/bin/python3 ./hooks/stop_consistency_gate.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

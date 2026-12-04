@@ -1,0 +1,27 @@
+GOKUL RAJ
+Product Engineering Lead | Full-Stack Engineer | Systems Architecture | AI Engineering
+
+[PLACEHOLDER NOTICE]
+Replace this placeholder file with Gokul Raj's verified PDF résumé at:
+public/resume/gokul-raj-resume.pdf
+and update PROFILE.links.resumePath in src/content/profile/index.ts.
+
+VERIFIED EXPERIENCE AREAS
+- Product engineering
+- Full-stack development
+- React and JavaScript
+- REST API development
+- Database architecture
+- Cloud infrastructure
+- Authentication and security
+- Distributed systems
+- AI integrations
+- Technical planning
+- Debugging and testing
+- Deployment and engineering coordination
+
+FEATURED PILLARS
+- SkillPassport (AI-powered learning and employability platform — sanitized overview)
+- Distributed authentication architecture (secure auth, session management, multi-role access control)
+- AI infrastructure (AI integrations, model routing, intelligent workflows)
+- Cloud and platform engineering (deployment, infrastructure planning, environment management, automation)

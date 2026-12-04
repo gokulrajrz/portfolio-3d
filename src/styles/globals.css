@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-universe: #f4f7fb;
+  --bg-surface: rgba(237, 241, 247, 0.84);
+  --bg-surface-strong: #ffffff;
+  --text-primary: #111722;
+  --text-secondary: #4a5568;
+  --border-subtle: rgba(17, 23, 34, 0.12);
+  --accent-primary: #1d6fe8;
+  --accent-glow: rgba(29, 111, 232, 0.16);
+}
+
+.dark {
+  --bg-universe: #080b12;
+  --bg-surface: rgba(13, 21, 38, 0.78);
+  --bg-surface-strong: #0d1526;
+  --text-primary: #f2f5fa;
+  --text-secondary: #9aa6bc;
+  --border-subtle: rgba(111, 211, 255, 0.18);
+  --accent-primary: #6fd3ff;
+  --accent-glow: rgba(111, 211, 255, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-universe);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+*.tsbuildinfo
+
+# Blender autosave backups only (keep primary *.blend sources in assets/blender/)
+*.blend1
+*.blend2
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# Environment & OS
+.env
+.env*.local
+.DS_Store
+*.log
