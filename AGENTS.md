@@ -33,7 +33,7 @@ Consistency guardrails are enforced automatically via `.agents/hooks.json` and `
 - `SessionStart` (`session_start.py`) — Injects core architecture, Blender MCP, confidentiality, and DoD reminders.
 - `PreToolUse` on `write_file|edit_file` (`pre_file_guard.py`) — Blocks `.blend` in `public/`/`out/`/`src/`, `.glb`/`.gltf` in `src/`, `.gitignore` entries hiding `*.blend`/`assets/blender/`, secret/DB connection strings, wheel-hijacking (`wheel.preventDefault()`), per-chapter `<Canvas>` tags, and `AGENTS.md` > 24 KB.
 - `PreToolUse` on `call_mcp_tool` (`pre_mcp_guard.py`) — Enforces confirmation (`force_ask`) before `supabase-*` or cost-bearing Blender media tools (`generate_image`/`generate_video`), and requires non-empty `user_prompt` on Blender inspection/execution calls.
-- `Stop` (`stop_consistency_gate.py`) — Verifies required `docs/*.md`, `AGENTS.md` byte budget, `.agents/skills/*/SKILL.md` frontmatter, zero `.blend` leakage, `tsconfig.json` `"strict": true`, and—once chapter code or `out/` exists—all 8 chapters plus all 6 `.blend` sources & `.glb` exports.
+- `Stop` (`stop_consistency_gate.py`) — Verifies `README.md`, required `docs/*.md`, `AGENTS.md` byte budget, `.agents/skills/*/SKILL.md` frontmatter, zero `.blend` leakage, `tsconfig.json` `"strict": true`, and—once chapter code or `out/` exists—all 8 chapters plus all 6 `.blend` sources & `.glb` exports.
 
 ---
 
@@ -78,5 +78,6 @@ Consistency guardrails are enforced automatically via `.agents/hooks.json` and `
 
 ### Verification & Honesty
 - Run Vitest, Playwright, `axe-core`, performance/memory checks, and `next build` static export after final edits.
+- Keep `README.md` updated whenever project structure, scripts, routes, 3D assets, or phase/verification status changes, using only verified facts and test outputs.
 - Inspect real rendered browser screenshots across desktop and mobile; fix defects instead of merely reporting them.
 - Never claim unexecuted tests or unverified metrics passed; document any remaining gaps or placeholders honestly.

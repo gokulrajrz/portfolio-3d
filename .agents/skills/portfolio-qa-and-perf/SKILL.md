@@ -36,4 +36,4 @@ References: [PERFORMANCE.md](../../../docs/PERFORMANCE.md), [TESTING.md](../../.
 4. **Visual Screenshot Inspection:**
    - Capture real browser screenshots across desktop + mobile in Dark & Light modes and visually inspect composition, contrast, holographic readability, and WebGL alignment.
    - Fix every discovered defect and re-run checks before reporting success.
-5. **Real Hardware Note:** Test on actual mobile hardware when available; if unavailable, explicitly record that limitation in final reporting.
+5. **README & Real Hardware Note:** Update `README.md` to reflect final verified commands, build status, and any unverified limitations (e.g., if real physical mobile hardware was not attached, record that explicitly).

@@ -7,6 +7,7 @@ import re
 import sys
 
 REQUIRED_DOCS = [
+    "README.md",
     "docs/DESIGN.md",
     "docs/STORYBOARD.md",
     "docs/ARCHITECTURE.md",

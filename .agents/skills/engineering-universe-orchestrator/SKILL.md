@@ -45,6 +45,7 @@ Read before starting any phase:
 6. **Phase 7 & 8 — Optimization & Production Validation**
    - Activate `portfolio-qa-and-perf`.
    - Measure Web Vitals, FPS, GPU memory, `axe-core` accessibility, Playwright E2E + visual screenshots, and run `next build` static export.
+   - Update `README.md` at each major phase milestone so build status, assets, scripts, and documented limitations stay accurate.
 
 ## Definition of Done Gate
 - **No Hero-Only Settlement:** Never treat Chapter 00 (hero) alone as sufficient. Every finished milestone must deliver all 8 chapters (`awakening`, `core`, `products`, `architecture`, `intelligence`, `infrastructure`, `evolution`, `connection`), all 6 `.blend` source files preserved in `assets/blender/`, and all 6 exported `.glb` files integrated in `public/models/`.
